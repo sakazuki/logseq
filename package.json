@@ -68,7 +68,7 @@
     "webpack-watch": "webpack --watch",
     "webpack-app-watch": "pnpm exec webpack --watch --config-name app",
     "webpack-mobile-watch": "pnpm exec webpack --watch --config-name mobile",
-    "webpack-app-build": "pnpm exec webpack build --mode production --config-name app",
+    "webpack-app-build": "pnpm exec webpack build --mode production --config-name app && clojure -M:cljs release electron db-worker-node && node ./scripts/build-db-worker-node-bundle.mjs && cp -r dist static/dist-worker && cp dist/db-worker-node* static/js/",
     "webpack-mobile-build": "pnpm exec webpack build --mode production --config-name mobile",
     "sync-android-release": "pnpm clean && pnpm release-mobile && rm -rf ./static/mobile/**/*.map && pnpm exec cap sync android",
     "sync-ios-release": "pnpm clean && pnpm release-mobile && rm -rf ./static/mobile/**/*.map && pnpm exec cap sync ios && pnpm test:ios-web-fonts",
